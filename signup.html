@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create your account | MarketBudget</title>
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-container">
+      <section class="auth-introduction">
+        <a class="auth-logo" href="login.html">Market<span>Budget</span></a>
+        <h1>Make every naira count.</h1>
+        <p>
+          Plan smarter, manage your expenses and take control of your spending.
+        </p>
+        <p>
+          ✓ Personal budgets<br />✓ Shopping lists<br />✓ Complete budget
+          history
+        </p>
+      </section>
+      <section class="auth-card">
+        <p class="auth-label">GET STARTED</p>
+        <h2>Create your account</h2>
+        <p class="auth-description">
+          Practice account only. Use a made-up password.
+        </p>
+        <form id="signup-form">
+          <div class="name-fields">
+            <div>
+              <label for="first-name">First name</label
+              ><input
+                class="auth-input"
+                id="first-name"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+            <div>
+              <label for="last-name">Last name</label
+              ><input
+                class="auth-input"
+                id="last-name"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+          </div>
+          <label for="signup-email">Email address</label
+          ><input
+            class="auth-input"
+            type="email"
+            id="signup-email"
+            autocomplete="email"
+            required
+          /><label for="signup-password">Password</label
+          ><input
+            class="auth-input"
+            type="password"
+            id="signup-password"
+            autocomplete="new-password"
+            required
+          /><label for="confirm-password">Confirm password</label
+          ><input
+            class="auth-input"
+            type="password"
+            id="confirm-password"
+            autocomplete="new-password"
+            required
+          /><button class="auth-button" type="submit">Create Account</button>
+        </form>
+        <p class="auth-switch">
+          Already have an account? <a href="login.html">Sign In</a>
+        </p>
+      </section>
+    </main>
+    <div id="notification" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
