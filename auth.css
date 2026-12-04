@@ -120,3 +120,28 @@
     gap: 0;
   }
 }
+
+/* Authentication loading animation */
+.auth-button:disabled {
+  opacity: 0.8;
+  cursor: wait;
+}
+.loading-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff55;
+  border-top-color: white;
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: middle;
+  animation: authSpin 0.7s linear infinite;
+}
+@keyframes authSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
