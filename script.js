@@ -14,6 +14,8 @@ let prices = JSON.parse(localStorage.getItem('prices')) || [];
 let totals = JSON.parse(localStorage.getItem('totals')) || [];
 let startedAt = localStorage.getItem('startedAt') || '';
 let budgetHistory = JSON.parse(localStorage.getItem('budgetHistory')) || [];
+let selectedAction = '';
+let selectedIndex = -1;
 
 
 // Set budget
@@ -28,15 +30,51 @@ const showMessage = (message, color) => {
 
     setTimeout(() => {
         notification.style.animation = 'slideUp 0.5s ease forwards';
-    }, 3000);
+    }, 4000);
 
     setTimeout(() => {
         notification.style.display = 'none';
-    }, 3500);
+    }, 4500);
 }
 
+function showConfirmation(message, action) {
+    selectedAction = action;
 
+    document.getElementById('confirmation-message').innerHTML = message;
 
+    document.getElementById('confirmation-modal').style.display = 'flex';
+}
+
+function cancelAction() {
+    document.getElementById('confirmation-modal').style.display = 'none';
+
+    selectedAction = '';
+}
+
+function confirmAction() {
+    document.getElementById('confirmation-modal').style.display = 'none';
+
+    if (selectedAction == 'endBudget') {
+        endBudget();
+    } else if (selectedAction == 'setBudget') {
+        setBudget();
+    } else if (selectedAction == 'addItem') {
+        addItem();
+    } else if (selectedAction == 'clearAll') {
+    if (itemNames.length == 0) {
+        showMessage('Your shopping list is empty', 'red');
+    } else {
+        clearAll();
+        showMessage('All shopping items cleared successfully', 'green');
+    }
+    } else if (selectedAction == 'resetBudget') {
+    resetBudget();
+} else if (selectedAction == 'deleteHistory') {
+    deleteHistory();
+}
+
+    selectedAction = '';
+}
 
 function setBudget() {
     let userBudget = Number(document.getElementById('budget-input').value);
@@ -381,14 +419,38 @@ function displayHistory() {
                     <p>🏁 Ended: ${history.endedAt}</p>
                 </div>
 
+                <button class="delete-button"
+                    onclick="confirmDeleteHistory(${index})">
+                    Delete History
+                </button>
+
             </div>
-        `;
+                `;
     }
 
     if (budgetHistory.length == 0) {
         document.getElementById('history-display').innerHTML =
             '<p class="empty-history">No completed budgets yet.</p>';
     }
+}
+
+function confirmDeleteHistory(index) {
+    selectedIndex = index;
+
+    showConfirmation(
+        'Are you sure you want to delete this budget history?',
+        'deleteHistory'
+    );
+}
+
+function deleteHistory() {
+    budgetHistory.splice(selectedIndex, 1);
+
+    localStorage.setItem('budgetHistory', JSON.stringify(budgetHistory));
+
+    displayHistory();
+
+    showMessage('Budget history deleted successfully', 'green');
 }
 
 // displayItems();

@@ -36,11 +36,13 @@
               step="0.01"
               placeholder="Enter amount"
             />
-            <button class="set-button" id="set-budget" type="button" onclick="setBudget()">
+            <button class="set-button" onclick="showConfirmation('Are you sure you want to set this budget?', 'setBudget')">
               Set Budget
             </button>
+            <button class="resetBudget" onclick="showConfirmation('Are you sure you want to reset your budget?', 'resetBudget')">
+                  Reset Budget
+            </button>
 
-            <button onclick="resetBudget()" class="resetBudget">Reset Budget</button>
           </div>
         </div>
         <div class="progress-card">
@@ -106,13 +108,8 @@
               />
             </div>
           </div>
-          <button
-            class="add-button"
-            type="button"
-            id="add-item-button "
-            onclick="addItem()"
-          >
-            Add Item
+          <button class="add-button" onclick="showConfirmation('Are you sure you want to add this item?', 'addItem')">
+          Add Item
           </button>
 
         
@@ -144,17 +141,14 @@
             </table>
           </div>
           <div class="list-footer">
-            <button
-              class="clear-button"
-              type="button"
-              id="clear-all"
-              onclick="clearAll()"
-            >
-              Clear All
+            <button class="clear-button" onclick="showConfirmation('Are you sure you want to clear all shopping items?', 'clearAll')">
+                  Clear All
             </button>
 
-            <button class="end-budget-button" onclick="endBudget()"> End Budget</button>
-
+            <button class="end-budget-button"
+                onclick="showConfirmation('Are you sure you want to end your budget?', 'endBudget')">
+                End Budget
+            </button>
 
 
             <div class="list-total">
@@ -177,13 +171,43 @@
         </p>
     </div>
 
-</section>
+    
+
+    
+
+    </section>
+    </div>
+
+    <div id="confirmation-modal">
+
+    <div class="confirmation-card">
+
+        <div class="confirmation-icon">!</div>
+
+        <h2>Confirm Action</h2>
+
+        <p id="confirmation-message">
+            Are you sure?
+        </p>
+
+        <div class="confirmation-buttons">
+
+            <button class="cancel-button" onclick="cancelAction()">
+                Cancel
+            </button>
+
+            <button class="confirm-button" onclick="confirmAction()">
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 
 
-
-
-      </div>
       <footer class="market-footer">
         MarketBudget · Shop smarter, spend better.
       </footer>
