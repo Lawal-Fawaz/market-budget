@@ -1,30 +1,66 @@
-let budget = Number(localStorage.getItem('budget')) || 0;
-let itemNames = JSON.parse(localStorage.getItem('itemNames')) || [];
-let quantities = JSON.parse(localStorage.getItem('quantities')) || [];
-let prices = JSON.parse(localStorage.getItem('prices')) || [];
-let totals = JSON.parse(localStorage.getItem('totals')) || [];
 
-
+// if(!firstName.trim() || !)
 // itemNames = JSON.parse(localStorage.getItem("myItem"))
 // quantities=JSON.parse(localStorage.getItem("myQuantities"))
 // totals=localStorage.getItem("myTotal",JSON.stringify(totals))
 // localStorage.getItem("myPrices",JSON.stringify(prices))
 
+
+
+let budget = Number(localStorage.getItem('budget')) || 0;
+let itemNames = JSON.parse(localStorage.getItem('itemNames')) || [];
+let quantities = JSON.parse(localStorage.getItem('quantities')) || [];
+let prices = JSON.parse(localStorage.getItem('prices')) || [];
+let totals = JSON.parse(localStorage.getItem('totals')) || [];
+let startedAt = localStorage.getItem('startedAt') || '';
+let budgetHistory = JSON.parse(localStorage.getItem('budgetHistory')) || [];
+
+
 // Set budget
+
+const showMessage = (message, color) => {
+    let notification = document.getElementById('notification');
+
+    notification.innerHTML = message;
+    notification.style.backgroundColor = color;
+    notification.style.display = 'block';
+    notification.style.animation = 'slideDown 0.5s ease';
+
+    setTimeout(() => {
+        notification.style.animation = 'slideUp 0.5s ease forwards';
+    }, 3000);
+
+    setTimeout(() => {
+        notification.style.display = 'none';
+    }, 3500);
+}
+
+
+
 
 function setBudget() {
     let userBudget = Number(document.getElementById('budget-input').value);
 
     if (budget > 0) {
-        alert('You already have an active budget');
+        showMessage('You already have an active budget', 'red');
     } else if (userBudget <= 0) {
-        alert('Please enter a valid budget');
+        showMessage('Please enter a valid budget', 'red');
     } else {
         budget = userBudget;
         localStorage.setItem('budget', budget);
+        startedAt = new Date().toLocaleString('en-GB');
+
+        localStorage.setItem('startedAt', startedAt);
+
+        showMessage('Budget set successfully', 'green');
+
+        document.getElementById('budget-date').innerHTML =
+    '🕒 Started: ' + startedAt;
+
+        console.log(startedAt);
 
 
-        document.getElementById('total-budget').innerHTML = '₦' + budget;
+        document.getElementById('total-budget').innerHTML = '₦' + budget.toLocaleString('en-NG');
 
         let totalSpent = 0;
 
@@ -32,9 +68,12 @@ function setBudget() {
             totalSpent += totals[index];
         }
 
+        
+
+
         let balance = budget - totalSpent;
 
-        document.getElementById('remaining-balance').innerHTML = '₦' + balance;
+        document.getElementById('remaining-balance').innerHTML = '₦' + balance.toLocaleString('en-NG');
 
         let percentage = (totalSpent / budget) * 100;
 
@@ -44,8 +83,15 @@ function setBudget() {
 
         document.getElementById('budget-input').value = '';
     }
-}
 
+}
+        const resetBudget = () => {
+        if (budget > 0) {
+        showMessage('Please end your active budget first', 'red');
+        } else {
+        showMessage('You have no active budget to reset', 'red');
+    }
+}
 
 // Add market items
 
@@ -55,7 +101,7 @@ function addItem() {
     let price = Number(document.getElementById('item-price').value);
 
     if (itemName.trim() == '' || quantity <= 0 || price <= 0) {
-        alert('Please fill all fields correctly');
+        showMessage('Please fill all fields correctly', 'red');
     } else {
         let total = quantity * price;
 
@@ -77,8 +123,8 @@ function addItem() {
                     <td>${index + 1}</td>
                     <td>${itemNames[index]}</td>
                     <td>${quantities[index]}</td>
-                    <td>₦${prices[index]}</td>
-                    <td>₦${totals[index]}</td>
+                    <td>₦${prices[index].toLocaleString('en-NG')}</td>
+                    <td>₦${totals[index].toLocaleString('en-NG')}</td>
                     <td>
                         <button class="delete-button" onclick="deleteItem(${index})">Delete</button>
                     </td>
@@ -92,13 +138,13 @@ function addItem() {
             totalSpent += totals[index];
         }
 
-        document.getElementById('total-spent').innerHTML = '₦' + totalSpent;
+        document.getElementById('total-spent').innerHTML = '₦' + totalSpent.toLocaleString('en-NG');
 
-        document.getElementById('shopping-total').innerHTML = '₦' + totalSpent;
+        document.getElementById('shopping-total').innerHTML = '₦' + totalSpent.toLocaleString('en-NG');
 
         let balance = budget - totalSpent;
 
-        document.getElementById('remaining-balance').innerHTML = '₦' + balance;
+        document.getElementById('remaining-balance').innerHTML = '₦' + balance.toLocaleString('en-NG');
 
         document.getElementById('item-count').innerHTML = itemNames.length + ' items';
 
@@ -139,8 +185,8 @@ localStorage.setItem("totals",JSON.stringify(totals))
                 <td>${index + 1}</td>
                 <td>${itemNames[index]}</td>
                 <td>${quantities[index]}</td>
-                <td>₦${prices[index]}</td>
-                <td>₦${totals[index]}</td>
+                <td>₦${prices[index].toLocaleString('en-NG')}</td>
+                <td>₦${totals[index].toLocaleString('en-NG')}</td>
                 <td>
                     <button class="delete-button" onclick="deleteItem(${index})">Delete</button>
                 </td>
@@ -154,13 +200,13 @@ localStorage.setItem("totals",JSON.stringify(totals))
         totalSpent += totals[index];
     }
 
-    document.getElementById('total-spent').innerHTML = '₦' + totalSpent;
+    document.getElementById('total-spent').innerHTML = '₦' + totalSpent.toLocaleString('en-NG');
 
-    document.getElementById('shopping-total').innerHTML = '₦' + totalSpent;
+    document.getElementById('shopping-total').innerHTML = '₦' + totalSpent.toLocaleString('en-NG');
 
     let balance = budget - totalSpent;
     
-    document.getElementById('remaining-balance').innerHTML = '₦' + balance;
+    document.getElementById('remaining-balance').innerHTML = '₦' + balance.toLocaleString('en-NG');
     
     document.getElementById('item-count').innerHTML = itemNames.length + ' items';
 
@@ -198,19 +244,72 @@ function clearAll() {
 
     document.getElementById('item-count').innerHTML = '0 items';
 
-    document.getElementById('total-spent').innerHTML = '₦0.00';
+    document.getElementById('total-spent').innerHTML = '₦0';
 
-    document.getElementById('shopping-total').innerHTML = '₦0.00';
+    document.getElementById('shopping-total').innerHTML = '₦0';
 
-    document.getElementById('remaining-balance').innerHTML = '₦' + budget;
+    document.getElementById('remaining-balance').innerHTML = '₦' + budget.toLocaleString('en-NG');
 
     document.getElementById('budget-percentage').innerHTML = '0%';
 
     document.getElementById('budget-progress').style.width = '0%';
 }
 
+const endBudget = () => {
+    if (budget <= 0) {
+        showMessage('You have no active budget', 'red');
+    } else {
+        let totalSpent = 0;
+
+        for (let index = 0; index < totals.length; index++) {
+            totalSpent += totals[index];
+        }
+
+        let endedAt = new Date().toLocaleString('en-GB');
+
+        let completedBudget = {
+            budget: budget,
+            totalSpent: totalSpent,
+            balance: budget - totalSpent,
+            startedAt: startedAt,
+            endedAt: endedAt,
+            itemNames: itemNames.slice(),
+            quantities: quantities.slice(),
+            prices: prices.slice(),
+            totals: totals.slice()
+        };
+
+        budgetHistory.push(completedBudget);
+
+        localStorage.setItem('budgetHistory', JSON.stringify(budgetHistory));
+
+        console.log(budgetHistory);
+
+        budget = 0;
+        startedAt = '';
+
+        localStorage.removeItem('budget');
+        localStorage.removeItem('startedAt');
+
+        clearAll();
+        displayItems();
+        displayHistory();
+
+        showMessage('Budget ended successfully', 'green');
+    }
+}
+
 
 function displayItems() {
+
+    
+
+    if (budget > 0 && startedAt != '') {
+        document.getElementById('budget-date').innerHTML =
+    '🕒 Started: ' + startedAt;
+    } else {
+        document.getElementById('budget-date').innerHTML = '';
+    }
     document.getElementById('display').innerHTML = '';
 
     for (let index = 0; index < itemNames.length; index++) {
@@ -219,8 +318,8 @@ function displayItems() {
                 <td>${index + 1}</td>
                 <td>${itemNames[index]}</td>
                 <td>${quantities[index]}</td>
-                <td>₦${prices[index]}</td>
-                <td>₦${totals[index]}</td>
+                <td>₦${prices[index].toLocaleString('en-NG')}</td>
+                <td>₦${totals[index].toLocaleString('en-NG')}</td>
                 <td>
                     <button class="delete-button" onclick="deleteItem(${index})">Delete</button>
                 </td>
@@ -234,10 +333,10 @@ function displayItems() {
         totalSpent += totals[index];
     }
 
-    document.getElementById('total-budget').innerHTML = '₦' + budget;
-    document.getElementById('total-spent').innerHTML = '₦' + totalSpent;
-    document.getElementById('shopping-total').innerHTML = '₦' + totalSpent;
-    document.getElementById('remaining-balance').innerHTML = '₦' + (budget - totalSpent);
+    document.getElementById('total-budget').innerHTML = '₦' + budget.toLocaleString('en-NG');
+    document.getElementById('total-spent').innerHTML = '₦' + totalSpent.toLocaleString('en-NG');
+    document.getElementById('shopping-total').innerHTML = '₦' + totalSpent.toLocaleString('en-NG');
+    document.getElementById('remaining-balance').innerHTML = '₦' + (budget - totalSpent).toLocaleString('en-NG');
     document.getElementById('item-count').innerHTML = itemNames.length + ' items';
 
     let percentage = 0;
@@ -254,7 +353,46 @@ function displayItems() {
     }
 }
 
+
+function displayHistory() {
+    document.getElementById('history-display').innerHTML = '';
+
+    document.getElementById('history-count').innerHTML =
+        budgetHistory.length + ' completed budgets';
+
+    for (let index = 0; index < budgetHistory.length; index++) {
+
+        let history = budgetHistory[index];
+
+        document.getElementById('history-display').innerHTML += `
+            <div class="history-card">
+
+                <div class="section-heading">
+                    <h2>₦${history.budget.toLocaleString('en-NG')}</h2>
+                    <span class="completed-status">Completed</span>
+                </div>
+
+                <p>Total spent: ₦${history.totalSpent.toLocaleString('en-NG')}</p>
+
+                <p>Balance: ₦${history.balance.toLocaleString('en-NG')}</p>
+
+                <div class="history-dates">
+                    <p>🕒 Started: ${history.startedAt}</p>
+                    <p>🏁 Ended: ${history.endedAt}</p>
+                </div>
+
+            </div>
+        `;
+    }
+
+    if (budgetHistory.length == 0) {
+        document.getElementById('history-display').innerHTML =
+            '<p class="empty-history">No completed budgets yet.</p>';
+    }
+}
+
 // displayItems();
 
 
 displayItems();
+displayHistory();

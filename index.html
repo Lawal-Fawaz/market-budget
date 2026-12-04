@@ -24,8 +24,10 @@
         <div class="budget-card">
           <p class="budget-label">MY BUDGET</p>
           <h2 id="total-budget">₦0.00</h2>
+          <p id="budget-date"></p>
           <label for="budget-input">Set your budget</label>
           <div class="budget-entry">
+            <div id="notification"></div>
             <input
               class="market-input"
               type="number"
@@ -34,14 +36,11 @@
               step="0.01"
               placeholder="Enter amount"
             />
-            <button 
-              class="set-button"
-              id="set-budget"
-              type="button"
-              onclick="setBudget()"
-            >
+            <button class="set-button" id="set-budget" type="button" onclick="setBudget()">
               Set Budget
             </button>
+
+            <button onclick="resetBudget()" class="resetBudget">Reset Budget</button>
           </div>
         </div>
         <div class="progress-card">
@@ -115,6 +114,8 @@
           >
             Add Item
           </button>
+
+        
         </section>
         <section class="market-card" id="shopping-list">
           <div class="section-heading">
@@ -151,11 +152,37 @@
             >
               Clear All
             </button>
+
+            <button class="end-budget-button" onclick="endBudget()"> End Budget</button>
+
+
+
             <div class="list-total">
               Total: <strong id="shopping-total">₦0.00</strong>
             </div>
           </div>
         </section>
+
+
+        <section class="history-section" id="history">
+
+    <div class="section-heading">
+        <h2 class="section-title">Budget History</h2>
+        <span id="history-count">0 completed budgets</span>
+    </div>
+
+    <div id="history-display">
+        <p class="empty-history">
+            No completed budgets yet.
+        </p>
+    </div>
+
+</section>
+
+
+
+
+
       </div>
       <footer class="market-footer">
         MarketBudget · Shop smarter, spend better.
