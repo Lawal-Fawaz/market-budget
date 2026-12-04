@@ -1,809 +1,496 @@
-/* Page styling */
-
 .market-page {
-    margin: 0;
-    background-color: #0f172a;
-    color: #f1f5f9;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
 }
-
-/* Navigation */
-
-.market-header {
-    background-color: #111827;
-    border-bottom: 1px solid #334155;
+.market-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 240px;
+  padding: 25px 20px;
+  box-sizing: border-box;
+  background: #111827;
+  border-right: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
 }
-
-.navigation {
-    max-width: 1200px;
-    margin: auto;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
 .market-logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: white;
-    text-decoration: none;
+  font-size: 25px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
 }
-
 .market-logo span {
-    color: #818cf8;
+  color: #818cf8;
 }
-
-.nav-links {
-    display: flex;
-    gap: 25px;
-}
-
-.nav-links a {
-    color: #94a3b8;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.nav-links a:hover {
-    color: #818cf8;
-}
-
-/* Main content */
-
-.market-content {
-    max-width: 1200px;
-    margin: auto;
-    padding: 25px;
-}
-
-.page-title {
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.description {
-    color: #94a3b8;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* Budget section */
-
-.budget-section {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 20px;
-    margin-top: 30px;
-    margin-bottom: 25px;
-}
-
-.budget-card {
-    position: relative;
-    background-color: #312e81;
-    color: white;
-    padding: 30px;
-    padding-top: 45px;
-    border-radius: 16px;
-    min-width: 0;
-}
-
+.sidebar-label,
 .budget-label {
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: #c7d2fe;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  color: #a5b4fc;
 }
-
-#total-budget {
-    font-size: 45px;
-    margin-top: 15px;
-    margin-bottom: 15px;
-    overflow-wrap: anywhere;
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-
-/* Budget starting date and time */
-
-#budget-date {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 15px;
-    color: #c7d2fe;
-    margin: 0;
-    font-weight: 500;
-    text-align: right;
+.sidebar-navigation a {
+  padding: 14px;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 8px;
 }
-
-.budget-entry {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 10px;
+.sidebar-navigation a:hover,
+.sidebar-navigation a:focus {
+  background: #312e81;
+  color: white;
 }
-
-.budget-entry .market-input {
-    flex: 1;
-    min-width: 100px;
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
 }
-
-/* Notification */
-
-#notification {
-    display: none;
-    position: fixed;
-    top: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 18px 30px;
-    border-radius: 10px;
-    color: white;
-    text-align: center;
-    z-index: 1000;
-    box-shadow: 0 5px 20px #00000025;
-    animation: slideDown 0.5s ease;
+.market-content {
+  margin-left: 240px;
+  padding: 30px;
+  max-width: 1400px;
 }
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translate(-50%, -100%);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
+.dashboard-header,
+.section-heading,
+.user-profile,
+.welcome-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
 }
-
-@keyframes slideUp {
-    from {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
-
-    to {
-        opacity: 0;
-        transform: translate(-50%, -100%);
-    }
+.dashboard-header {
+  border-bottom: 1px solid #334155;
+  padding-bottom: 15px;
 }
-
-/* Reset budget button */
-
-.resetBudget {
-    border: none;
-    border-radius: 8px;
-    color: black;
-    background-color: #a5b4fc;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 12px 15px;
-    cursor: pointer;
-    transition: 0.3s;
+.user-profile h4,
+.user-profile p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
 }
-
-.resetBudget:hover {
-    color: black;
-    background-color: white;
+.user-profile p,
+.description {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
 }
-
-/* Budget progress */
-
-.progress-card {
-    background-color: #1e293b;
-    padding: 30px;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    min-width: 0;
-}
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.section-title {
-    font-size: 21px;
-    margin: 0;
-}
-
-#budget-percentage {
-    font-size: 25px;
-    color: #a5b4fc;
-}
-
-.budget-track {
-    width: 100%;
-    height: 25px;
-    background-color: #334155;
-    border-radius: 6px;
-    margin-top: 25px;
-    overflow: hidden;
-}
-
-.budget-progress {
-    width: 0%;
-    height: 100%;
-    background-color: #818cf8;
-    transition: width 0.4s;
-}
-
-.budget-summary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 25px;
-    padding-top: 15px;
-    border-top: 1px solid #334155;
-}
-
-.amount {
-    font-size: 25px;
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.balance {
-    color: #5eead4;
-}
-
-/* Shopping section */
-
-.shopping-section {
-    display: grid;
-    grid-template-columns: 1fr 1.8fr;
-    gap: 20px;
-    align-items: start;
-}
-
-.market-card {
-    background-color: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 25px;
-    min-width: 0;
-}
-
-/* Input fields */
-
-.input-label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 20px;
-    margin-bottom: 10px;
-}
-
-.market-input {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 13px;
-    background-color: #0f172a;
-    color: white;
-    border: 1px solid #475569;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.market-input:focus {
-    outline: 2px solid #818cf8;
-    border-color: #818cf8;
-}
-
-.market-input::placeholder {
-    color: #94a3b8;
-}
-
-.item-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-/* Set budget button */
-
-.set-button {
-    background-color: #c7d2fe;
-    color: #1e1b4b;
-    padding: 13px 18px;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-.set-button:hover {
-    background-color: white;
-}
-
-/* Add item button */
-
-.add-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 25px;
-    background-color: #6366f1;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.add-button:hover {
-    background-color: #4f46e5;
-}
-
-/* End budget button */
-
-.end-budget-button {
-    background-color: #dc2626;
-    color: white;
-    padding: 12px 15px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.end-budget-button:hover {
-    background-color: #b91c1c;
-}
-
-/* Shopping table */
-
-.table-wrapper {
-    overflow-x: auto;
-    margin-top: 25px;
-}
-
-.market-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-.market-table th {
-    background-color: #0f172a;
-    color: #a5b4fc;
-    padding: 15px;
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.market-table td {
-    padding: 15px;
-    font-size: 14px;
-    border-bottom: 1px solid #334155;
-}
-
-.empty-list {
-    text-align: center;
-    color: #94a3b8;
-    height: 120px;
-}
-
-/* Shopping list footer */
-
-.list-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.list-total {
-    background-color: #0f172a;
-    padding: 14px 20px;
-    border-radius: 8px;
-    color: #a5b4fc;
-}
-
-#shopping-total {
-    color: white;
-    font-size: 20px;
-}
-
-/* Clear all button */
-
-.clear-button {
-    background-color: transparent;
-    color: #f87171;
-    border: 1px solid #f87171;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.clear-button:hover {
-    background-color: #dc2626;
-    color: white;
-}
-
-/* Edit button */
-
-.edit-button {
-    background-color: #312e81;
-    color: #c7d2fe;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.edit-button:hover {
-    background-color: #4338ca;
-}
-
-/* Delete button */
-
-.delete-button {
-    background-color: #450a0a;
-    color: #fca5a5;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.delete-button:hover {
-    background-color: #991b1b;
-}
-
-/* Budget history section */
-
-.history-section {
-    grid-column: 1 / -1;
-    background-color: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 25px;
-    margin-top: 25px;
-    min-width: 0;
-}
-
-#history-count {
-    color: #94a3b8;
-    font-size: 13px;
-}
-
-/* Budget history grid */
-
-#history-display {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 25px;
-}
-
-/* Individual history cards */
-
-.history-card {
-    background-color: #0f172a;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    padding: 20px;
-    min-width: 0;
-    transition: 0.3s;
-}
-
-.history-card:hover {
-    border-color: #818cf8;
-    transform: translateY(-3px);
-}
-
-.history-card h2 {
-    font-size: 25px;
-    margin: 0;
-    color: white;
-    overflow-wrap: anywhere;
-}
-
-.history-card p {
-    font-size: 14px;
-    color: #c7d2fe;
-    overflow-wrap: anywhere;
-}
-
-.history-card .section-heading {
-    flex-wrap: wrap;
-}
-
-/* Completed budget status */
-
-.completed-status {
-    background-color: #14532d;
-    color: #86efac;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-}
-
-/* History starting and ending dates */
-
-.history-dates {
-    border-top: 1px solid #334155;
-    margin-top: 20px;
-    padding-top: 10px;
-}
-
-.history-dates p {
-    font-size: 13px;
-    color: #94a3b8;
-}
-
-/* Empty budget history */
-
-.empty-history {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: #94a3b8;
-    padding: 30px;
-}
-
-/* Footer */
-
-.market-footer {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 13px;
-    padding: 30px 0;
-}
-
-
-/* Confirmation modal */
-
-#confirmation-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #00000090;
-    backdrop-filter: blur(5px);
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-}
-
-.confirmation-card {
-    background-color: #1e293b;
-    border: 1px solid #475569;
-    border-radius: 16px;
-    padding: 30px;
-    width: 380px;
-    text-align: center;
-    box-shadow: 0 10px 40px #00000050;
-}
-
+.profile-avatar,
+.budget-icon,
 .confirmation-icon {
-    background-color: #312e81;
-    color: #a5b4fc;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    font-weight: bold;
-    margin: auto;
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  background: #4338ca;
+  color: #e0e7ff;
+  border-radius: 50%;
+  font-weight: bold;
+  flex-shrink: 0;
 }
-
-.confirmation-card h2 {
-    color: white;
-    font-size: 23px;
-    margin-top: 20px;
+.welcome-section {
+  background: linear-gradient(120deg, #1e293b, #1e1b4b);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 25px;
+  margin: 25px 0;
 }
-
-#confirmation-message {
-    color: #94a3b8;
-    font-size: 15px;
-    line-height: 1.6;
+#welcome-message {
+  font-size: 30px;
+  margin: 12px 0;
 }
-
-.confirmation-buttons {
-    display: flex;
-    gap: 15px;
-    margin-top: 25px;
+#current-date,
+.budget-tag,
+#item-count,
+#history-count {
+  background: #312e81;
+  color: #c7d2fe;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
 }
-
-.cancel-button {
-    flex: 1;
-    background-color: #334155;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 13px;
-    cursor: pointer;
-    font-weight: bold;
+.budget-section,
+.shopping-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 20px 0 30px;
 }
-
-.cancel-button:hover {
-    background-color: #475569;
+.shopping-section {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: start;
 }
-
+.budget-card,
+.progress-card,
+.market-card,
+.history-section {
+  padding: 28px;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  background: #1e293b;
+  min-width: 0;
+}
+.budget-card {
+  background: linear-gradient(135deg, #4338ca, #312e81, #1e1b4b);
+  border-color: #6366f1;
+}
+.budget-icon {
+  border-radius: 12px;
+  background: #ffffff20;
+}
+#total-budget {
+  font-size: 42px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+#budget-date {
+  font-size: 12px;
+  color: #c7d2fe;
+}
+.budget-divider {
+  height: 1px;
+  background: #ffffff25;
+  margin: 20px 0;
+}
+.budget-entry,
+.budget-summary,
+.item-fields,
+.list-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+.budget-entry .market-input {
+  grid-column: 1/-1;
+}
+.market-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  background: #0f172a;
+  color: white;
+  font-size: 14px;
+}
+.market-input:focus {
+  outline: 2px solid #818cf8;
+}
+.input-label {
+  display: block;
+  margin: 20px 0 10px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.section-title {
+  font-size: 21px;
+  margin: 0;
+}
+#budget-percentage {
+  font-size: 25px;
+  color: #a5b4fc;
+}
+.budget-track {
+  height: 12px;
+  background: #334155;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 25px;
+}
+.budget-progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #6366f1, #a5b4fc);
+  border-radius: 20px;
+  transition: width 0.4s;
+}
+.summary-card,
+.list-total {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+.amount {
+  font-size: 25px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.balance {
+  color: #5eead4;
+}
+.spent-icon {
+  color: #fbbf24;
+}
+.set-button,
+.resetBudget,
+.add-button,
+.clear-button,
+.end-budget-button,
+.delete-button,
+.logout-button,
+.cancel-button,
 .confirm-button {
-    flex: 1;
-    background-color: #6366f1;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 13px;
-    cursor: pointer;
-    font-weight: bold;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px;
+  font-weight: bold;
+  cursor: pointer;
 }
-
-.confirm-button:hover {
-    background-color: #4f46e5;
+.set-button {
+  background: #c7d2fe;
+  color: #1e1b4b;
 }
-
-/* Tablet responsiveness */
-
-@media (max-width: 900px) {
-
-    .budget-section {
-        grid-template-columns: 1fr;
-    }
-
-    .shopping-section {
-        grid-template-columns: 1fr;
-    }
-
-    .budget-entry {
-        flex-wrap: wrap;
-    }
-
-    .end-budget-button {
-        flex: 1;
-    }
-
-    #history-display {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
+.resetBudget {
+  background: transparent;
+  border: 1px solid #818cf8;
+  color: #c7d2fe;
 }
-
-/* Mobile responsiveness */
-
-@media (max-width: 480px) {
-
-    .navigation {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .nav-links {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .market-content {
-        padding: 15px;
-    }
-
-    .page-title {
-        font-size: 26px;
-    }
-
-    .budget-card {
-        padding: 20px;
-        padding-top: 50px;
-    }
-
-    .progress-card {
-        padding: 20px;
-    }
-
-    .market-card {
-        padding: 20px;
-    }
-
-    #total-budget {
-        font-size: 35px;
-    }
-
-    #budget-date {
-        font-size: 13px;
-        top: 12px;
-        right: 15px;
-        left: 15px;
-    }
-
-    .budget-entry {
-        flex-direction: column;
-    }
-
-    .budget-entry .market-input {
-        width: 100%;
-        flex: auto;
-    }
-
-    .set-button {
-        width: 100%;
-    }
-
-    .resetBudget {
-        width: 100%;
-        padding: 13px;
-        border-radius: 8px;
-    }
-
-    .end-budget-button {
-        width: 100%;
-        padding: 13px;
-        font-size: 14px;
-    }
-
-    .amount {
-        font-size: 20px;
-    }
-
-    .item-fields {
-        grid-template-columns: 1fr;
-    }
-
-    .history-section {
-        padding: 20px;
-    }
-
-    #history-count {
-        font-size: 11px;
-    }
-
-    #history-display {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .history-card {
-        padding: 15px;
-    }
-
-    .history-card h2 {
-        font-size: 22px;
-    }
-
-    .history-dates p {
-        font-size: 12px;
-    }
-
-    #notification {
-        width: 85%;
-        box-sizing: border-box;
-        padding: 15px;
-        font-size: 14px;
-    }
-
-    .confirmation-card {
-    width: 90%;
-    padding: 25px;
-    box-sizing: border-box;
+.add-button,
+.confirm-button {
+  background: #6366f1;
+  color: white;
 }
-
-.confirmation-card h2 {
-    font-size: 20px;
+.add-button,
+.logout-button {
+  width: 100%;
+  margin-top: 20px;
 }
-
-#confirmation-message {
-    font-size: 14px;
+.clear-button {
+  background: transparent;
+  border: 1px solid #f87171;
+  color: #f87171;
 }
-
+.end-budget-button {
+  background: #dc2626;
+  color: white;
+}
+.delete-button,
+.logout-button {
+  background: #450a0a;
+  color: #fca5a5;
+}
+.cancel-button {
+  background: #334155;
+  color: white;
+}
+.table-wrapper {
+  overflow-x: auto;
+  margin: 25px 0;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.market-table th,
+.market-table td {
+  padding: 15px;
+  font-size: 13px;
+  border-bottom: 1px solid #334155;
+}
+.market-table th {
+  background: #0f172a;
+  color: #a5b4fc;
+  white-space: nowrap;
+}
+.empty-list,
+.empty-history {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px;
+}
+.list-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#shopping-total {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.history-section {
+  margin-top: 30px;
+}
+#history-display {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+.history-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-card h2 {
+  margin: 0;
+}
+.history-card p {
+  font-size: 14px;
+  color: #c7d2fe;
+}
+.completed-status {
+  background: #14532d;
+  color: #86efac;
+  padding: 7px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.history-dates {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 12px;
+}
+.history-card .delete-button {
+  width: 100%;
+  margin-top: 15px;
+}
+.empty-history {
+  grid-column: 1/-1;
+  border: 1px dashed #475569;
+  border-radius: 12px;
+}
+.market-footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  padding: 30px;
+}
+#notification {
+  display: none;
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 24px;
+  border-radius: 10px;
+  color: white;
+  z-index: 1000;
+  text-align: center;
+  max-width: 85%;
+  box-sizing: border-box;
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+}
+#confirmation-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.confirmation-card {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 16px;
+  padding: 30px;
+  width: min(380px, 90%);
+  box-sizing: border-box;
+  text-align: center;
+}
+.confirmation-icon {
+  margin: auto;
+}
 .confirmation-buttons {
-    gap: 10px;
+  display: flex;
+  gap: 15px;
 }
-
+.confirmation-buttons button {
+  flex: 1;
+}
+#confirmation-message {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+@media (max-width: 1200px) {
+  .shopping-section,
+  .budget-section {
+    grid-template-columns: 1fr;
+  }
+  #history-display {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .market-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+  .sidebar-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .sidebar-bottom {
+    padding-top: 0;
+  }
+  .market-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+}
+@media (max-width: 600px) {
+  #history-display,
+  .item-fields,
+  .budget-entry,
+  .list-footer {
+    grid-template-columns: 1fr;
+  }
+  .market-content {
+    padding: 15px;
+  }
+  .budget-card,
+  .progress-card,
+  .market-card,
+  .history-section,
+  .welcome-section {
+    padding: 18px;
+  }
+  #welcome-message {
+    font-size: 24px;
+  }
+  #total-budget {
+    font-size: 32px;
+  }
+  .amount {
+    font-size: 20px;
+  }
 }
